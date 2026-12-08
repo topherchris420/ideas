@@ -18,12 +18,18 @@ interactive, full-resolution version with live tweaks.)*
 | 2 | Idea      | An array of fast-spinning rotors — a tabletop gravitomagnetic field generator. |
 | 3 | Materials | The five real materials from `hello_os/core.py`, ranked by safe tip speed. |
 | 4 | Safety    | A stress-ratio gauge sweeping GOOD → CAUTION → UNSAFE against the breaking point. |
-| 5 | Detector  | The synthetic detector trace: signal recovered from noise, with SNR readout. |
+| 5 | Detector  | A stylised detector trace with an illustrative SNR readout (see the note below). |
 | 6 | Payoff    | `python -m hello_os --optimize` — explore the physics safely, in code. |
 
-The material data, safe-tip-speed formula (`sqrt(3 · tensile / density)`), and the
-seeded detector trace mirror the maintained package, so the video stays consistent
-with what the code actually computes.
+The material data, safe-tip-speed formula (`sqrt(3 · tensile / density)`), and
+stress gauge mirror the maintained package.
+
+**The detector scene is illustrative, not computed.** It animates an SNR readout
+climbing to 6.2 per second, with the signal clearly visible above the noise. The
+package's real default is an SNR of 3.9×10⁻⁹ per root-second: in a calibrated
+trace the signal sits about a billion times below the noise, and a five-sigma
+detection would take 52.5 billion years. `python -m hello_os --feasibility` gives
+the real numbers for any design, and `docs/explorer.html` shows them interactively.
 
 ## Files
 

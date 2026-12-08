@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img">
+  <desc>Would burst: the rotors spin at 1.22x their burst speed. Even if they held, the signal would be undetectable: 5-sigma needs 52.5 billion years (3.81x the age of the universe).</desc>
+  <style>
+  .bg { fill: #ffffff; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #191919; }
+  .title { font-size: 16px; font-weight: 600; }
+  .subtitle, .tick, .axis-title, .legend, .note, .landmark { fill: #666666; }
+  .subtitle { font-size: 12px; }
+  .tick { font-size: 11px; font-variant-numeric: tabular-nums; }
+  .axis-title { font-size: 12px; }
+  .legend, .landmark { font-size: 11px; }
+  .note { font-size: 11px; font-style: italic; }
+  .label { font-size: 12px; font-weight: 600; }
+  .grid { stroke: #e7e7e7; stroke-width: 1; fill: none; }
+  .axis { stroke: #c2c2c2; stroke-width: 1; fill: none; }
+  .rule { stroke: #9c9c9c; stroke-width: 1; fill: none; }
+  .emph { stroke: #666666; stroke-width: 1.5; fill: none; }
+  .wash { fill: #191919; fill-opacity: 0.05; }
+  .s1 { stroke: #257de0; } .f1 { fill: #257de0; }
+  .s2 { stroke: #f47230; } .f2 { fill: #f47230; }
+  .muted { stroke: #b8b8b8; }
+  .good { fill: #0aac23; } .caution { fill: #fbb315; } .unsafe { fill: #dc3c3d; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .thin { fill: none; stroke-width: 1; stroke-linejoin: round; }
+  .ring { stroke: #ffffff; stroke-width: 2; }
+  .hollow { fill: #ffffff; stroke-width: 2; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #191919; }
+    text { fill: #efefef; }
+    .subtitle, .tick, .axis-title, .legend, .note, .landmark { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .axis { stroke: #474747; }
+    .rule { stroke: #5c5c5c; }
+    .emph { stroke: #9c9c9c; }
+    .wash { fill: #efefef; fill-opacity: 0.06; }
+    .s1 { stroke: #338ced; } .f1 { fill: #338ced; }
+    .s2 { stroke: #e76624; } .f2 { fill: #e76624; }
+    .muted { stroke: #5a5a5a; }
+    .ring { stroke: #191919; }
+    .hollow { fill: #191919; }
+  }
+</style>
+  <rect class="bg" x="0" y="0" width="880" height="500"/>
+  <text class="title" x="128.00" y="26.00" text-anchor="start">How long until a 5-sigma detection?</text>
+  <text class="subtitle" x="128.00" y="44.00" text-anchor="start">Each line is a rotor array; time to detect grows with the noise floor squared. Dots: real instruments&#x27; best-band noise.</text>
+  <rect class="wash" x="128.00" y="104.00" width="724.00" height="177.92"/>
+  <text class="note" x="136.00" y="120.00" text-anchor="start">longer than the universe has existed</text>
+  <line class="grid" x1="128.00" y1="104.00" x2="128.00" y2="444.00"/>
+  <text class="tick" x="128.00" y="462.00" text-anchor="middle">10⁻¹⁹</text>
+  <line class="grid" x1="218.50" y1="104.00" x2="218.50" y2="444.00"/>
+  <text class="tick" x="218.50" y="462.00" text-anchor="middle">10⁻¹⁷</text>
+  <line class="grid" x1="309.00" y1="104.00" x2="309.00" y2="444.00"/>
+  <text class="tick" x="309.00" y="462.00" text-anchor="middle">10⁻¹⁵</text>
+  <line class="grid" x1="399.50" y1="104.00" x2="399.50" y2="444.00"/>
+  <text class="tick" x="399.50" y="462.00" text-anchor="middle">10⁻¹³</text>
+  <line class="grid" x1="490.00" y1="104.00" x2="490.00" y2="444.00"/>
+  <text class="tick" x="490.00" y="462.00" text-anchor="middle">10⁻¹¹</text>
+  <line class="grid" x1="580.50" y1="104.00" x2="580.50" y2="444.00"/>
+  <text class="tick" x="580.50" y="462.00" text-anchor="middle">10⁻⁹</text>
+  <line class="grid" x1="671.00" y1="104.00" x2="671.00" y2="444.00"/>
+  <text class="tick" x="671.00" y="462.00" text-anchor="middle">10⁻⁷</text>
+  <line class="grid" x1="761.50" y1="104.00" x2="761.50" y2="444.00"/>
+  <text class="tick" x="761.50" y="462.00" text-anchor="middle">10⁻⁵</text>
+  <line class="grid" x1="852.00" y1="104.00" x2="852.00" y2="444.00"/>
+  <text class="tick" x="852.00" y="462.00" text-anchor="middle">10⁻³</text>
+  <line class="grid" x1="128.00" y1="444.00" x2="852.00" y2="444.00"/>
+  <text class="tick" x="120.00" y="448.00" text-anchor="end">1 second</text>
+  <line class="grid" x1="128.00" y1="411.32" x2="852.00" y2="411.32"/>
+  <text class="tick" x="120.00" y="415.32" text-anchor="end">1 hour</text>
+  <line class="grid" x1="128.00" y1="375.09" x2="852.00" y2="375.09"/>
+  <text class="tick" x="120.00" y="379.09" text-anchor="end">1 year</text>
+  <line class="grid" x1="128.00" y1="347.52" x2="852.00" y2="347.52"/>
+  <text class="tick" x="120.00" y="351.52" text-anchor="end">1,000 years</text>
+  <line class="grid" x1="128.00" y1="319.95" x2="852.00" y2="319.95"/>
+  <text class="tick" x="120.00" y="323.95" text-anchor="end">1 million years</text>
+  <line class="emph" x1="128.00" y1="281.92" x2="852.00" y2="281.92"/>
+  <text class="tick" x="120.00" y="285.92" text-anchor="end">age of the universe</text>
+  <line class="grid" x1="128.00" y1="237.25" x2="852.00" y2="237.25"/>
+  <text class="tick" x="120.00" y="241.25" text-anchor="end">10¹⁵ years</text>
+  <line class="grid" x1="128.00" y1="191.31" x2="852.00" y2="191.31"/>
+  <text class="tick" x="120.00" y="195.31" text-anchor="end">10²⁰ years</text>
+  <line class="grid" x1="128.00" y1="145.36" x2="852.00" y2="145.36"/>
+  <text class="tick" x="120.00" y="149.36" text-anchor="end">10²⁵ years</text>
+  <rect class="axis" x="128.00" y="104.00" width="724.00" height="340.00"/>
+  <line class="rule" x1="824.76" y1="104.00" x2="824.76" y2="444.00"/>
+  <text class="landmark" x="824.76" y="96.00" text-anchor="middle">MEMS chip</text>
+  <line class="rule" x1="652.99" y1="104.00" x2="652.99" y2="444.00"/>
+  <text class="landmark" x="652.99" y="96.00" text-anchor="middle">atom gravimeter</text>
+  <line class="rule" x1="458.37" y1="104.00" x2="458.37" y2="444.00"/>
+  <text class="landmark" x="458.37" y="96.00" text-anchor="middle">GOCE</text>
+  <line class="rule" x1="319.88" y1="104.00" x2="319.88" y2="444.00"/>
+  <text class="landmark" x="319.88" y="96.00" text-anchor="middle">LISA Pathfinder</text>
+  <polyline class="line s1" points="128.00,405.23 852.00,111.18"/>
+  <polyline class="line s2" points="128.00,436.09 852.00,142.04"/>
+  <circle class="f1 ring" cx="824.76" cy="122.24" r="4.5"><title>this design with Low-noise MEMS accelerometer: 3.28e+27 years</title></circle>
+  <circle class="f1 ring" cx="652.99" cy="192.00" r="4.5"><title>this design with Atom-interferometer gravimeter: 8.4e+19 years</title></circle>
+  <circle class="f1 ring" cx="458.37" cy="271.05" r="4.5"><title>this design with GOCE gradiometer accelerometer: 210 billion years</title></circle>
+  <circle class="f1 ring" cx="319.88" cy="327.30" r="4.5"><title>this design with LISA Pathfinder test mass: 159 thousand years</title></circle>
+  <circle class="f2 ring" cx="824.76" cy="153.10" r="4.5"><title>best safe design (64 rotors) with Low-noise MEMS accelerometer: 1.44e+24 years</title></circle>
+  <circle class="f2 ring" cx="652.99" cy="222.86" r="4.5"><title>best safe design (64 rotors) with Atom-interferometer gravimeter: 3.68e+16 years</title></circle>
+  <circle class="f2 ring" cx="458.37" cy="301.91" r="4.5"><title>best safe design (64 rotors) with GOCE gradiometer accelerometer: 92 million years</title></circle>
+  <circle class="f2 ring" cx="319.88" cy="358.16" r="4.5"><title>best safe design (64 rotors) with LISA Pathfinder test mass: 69.6 years</title></circle>
+  <circle class="hollow s1" cx="202.21" cy="375.09" r="5"><title>5-sigma within a year needs 4.4e-18 m/s^2/rtHz</title></circle>
+  <line class="rule" x1="202.21" y1="368.09" x2="202.21" y2="317.02"/>
+  <text class="label" x="138.00" y="312.02" text-anchor="start">5σ in a year needs 4.4×10⁻¹⁸</text>
+  <circle class="f1 ring" cx="444.75" cy="276.58" r="6"><title>this design: 52.5 billion years</title></circle>
+  <text class="label" x="432.75" y="266.58" text-anchor="end">this design: 52.5 billion years</text>
+  <text class="label" x="844.00" y="242.44" text-anchor="end">best safe design (64 rotors)</text>
+  <line class="line s1" x1="128.00" y1="62.00" x2="146.00" y2="62.00"/><text class="legend" x="152.00" y="66.00" text-anchor="start">this design</text><line class="line s2" x1="247.00" y1="62.00" x2="265.00" y2="62.00"/><text class="legend" x="271.00" y="66.00" text-anchor="start">best safe design (64 rotors)</text>
+  <text class="axis-title" x="490.00" y="480.00" text-anchor="middle">detector noise floor (m/s²/√Hz)  ← quieter</text>
+</svg>
