@@ -15,6 +15,7 @@ from typing import Mapping, Optional, Tuple
 import numpy as np
 
 from .core import (
+    DEFAULT_MAX_STRESS_RATIO,
     ArrayLike,
     RotorDesign,
     RotorMetrics,
@@ -47,7 +48,7 @@ class SweepResult:
     designs: Tuple[RotorDesign, ...]
     metrics: Tuple[RotorMetrics, ...]
 
-    def best_safe_index(self, max_stress_ratio: float = 0.82) -> Optional[int]:
+    def best_safe_index(self, max_stress_ratio: float = DEFAULT_MAX_STRESS_RATIO) -> Optional[int]:
         """Return the index with the highest SNR whose stress stays bounded."""
 
         if not np.isfinite(max_stress_ratio) or max_stress_ratio <= 0:

@@ -208,3 +208,78 @@ def test_cli_writes_sweep_svg(tmp_path, capsys):
     capsys.readouterr()
     assert exit_code == 0
     assert len(_svg_elements(target.read_text(encoding="utf-8"), "circle")) == 4
+
+
+# --- feasibility chart, ticks, and honesty notes ----------------------------
+
+from hello_os import assess_feasibility, render_feasibility_svg  # noqa: E402
+from hello_os.visualization import _LinearScale, _LogScale  # noqa: E402
+
+
+def test_feasibility_svg_marks_every_instrument_for_every_line():
+    report = assess_feasibility(RotorDesign())
+    svg = render_feasibility_svg(report, comparisons=[("best safe design", 2e-19)])
+    texts = " ".join(element.text or "" for element in _svg_elements(svg, "text"))
+
+    detectors = len(report.detector_outlook)
+    # One crossing per instrument per line, plus the design point and the
+    # hollow "within a year" marker.
+    assert len(_svg_elements(svg, "circle")) == 2 * detectors + 2
+    assert len(_svg_elements(svg, "polyline")) == 2
+    assert "age of the universe" in texts
+    assert "LISA Pathfinder" in texts
+    assert "this design: 52.5 billion years" in texts
+    assert "best safe design" in texts
+
+
+def test_feasibility_svg_tooltips_carry_durations():
+    svg = render_feasibility_svg(assess_feasibility(RotorDesign()))
+    titles = [element.text for element in _svg_elements(svg, "title")]
+
+    assert any("LISA Pathfinder" in t and "thousand years" in t for t in titles)
+
+
+def test_feasibility_svg_rejects_bad_comparisons():
+    with pytest.raises(ValueError, match="comparison"):
+        render_feasibility_svg(assess_feasibility(), comparisons=[("bad", -1.0)])
+
+
+def test_charts_ship_a_dark_mode():
+    trace = simulate_trace(samples=64, duration_s=2.0, rng=1)
+
+    for svg in (render_trace_svg(trace), render_feasibility_svg(assess_feasibility())):
+        assert "prefers-color-scheme: dark" in svg
+
+
+def test_trace_svg_says_when_the_signal_is_invisible():
+    trace = simulate_trace(samples=200, duration_s=4.0, rng=1)
+
+    assert "below the noise" in render_trace_svg(trace)
+    magnified = render_trace_svg(trace, signal_gain=1e9)
+    assert "magnified" in magnified
+    assert "below the noise" not in magnified
+
+
+def test_linear_ticks_are_round_numbers():
+    assert _LinearScale(8000, 36000, nice=False).ticks() == [10000.0, 20000.0, 30000.0]
+    scale = _LinearScale(-13.2, 17.9)
+    assert scale.ticks() == [-20.0, -10.0, 0.0, 10.0, 20.0]
+    assert (scale.low, scale.high) == (-20.0, 20.0)
+
+
+def test_log_ticks_thin_out_over_many_decades():
+    assert _LogScale(1e-3, 1e3).ticks() == [10.0**e for e in range(-3, 4)]
+    wide = _LogScale(1e-21, 1e-2).ticks()
+    assert wide[0] == pytest.approx(1e-21)
+    assert len(wide) <= 10
+
+
+def test_cli_writes_feasibility_svg(tmp_path, capsys):
+    target = tmp_path / "feasibility.svg"
+    exit_code = main(["--feasibility", "--json", "--svg", str(target)])
+
+    payload = json.loads(capsys.readouterr().out)
+    assert exit_code == 0
+    assert payload["svg_path"] == str(target)
+    svg = target.read_text(encoding="utf-8")
+    assert "best safe design (64 rotors)" in svg
