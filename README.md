@@ -61,6 +61,8 @@ open it in a browser, or generate one that starts from your own design:
 python -m hello_os --explorer explorer.html --rpm 18000 --rotors 24
 ```
 
+In the current explorer, "Best safe design" is optimized under the model's rotor stress limit, without requiring the rotors to fit on the selected ring. Read the separate plausibility warnings; this estimate is not an engineering safety assessment.
+
 The page runs a JavaScript port of the model. The test suite checks it against
 the Python model on 300 random designs, covering metrics, verdicts, warnings,
 formatted durations and the optimizer. A Playwright smoke test then loads the
